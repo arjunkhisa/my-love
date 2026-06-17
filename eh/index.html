@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday My Princess ❤️</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Floating Hearts -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- Music Player Controls -->
+    <div class="music-control" id="music-btn" title="Toggle Music">
+        <div class="music-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="music-icon">
+            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.063.922-2.063 2.063v4.875c0 1.141.922 2.062 2.063 2.062h1.932l4.5 4.5c.944.945 2.56.276 2.56-1.06V4.06zM18.57 17.47a.75.75 0 11-1.06 1.06 9.76 9.76 0 000-13.06.75.75 0 111.06 1.06 8.25 8.25 0 010 10.94z" />
+            <path d="M21.75 12c0-2.62-1.03-4.99-2.71-6.73a.75.75 0 011.06-1.06A11.21 11.21 0 0123.25 12a11.21 11.21 0 01-3.15 7.79.75.75 0 11-1.06-1.06A9.72 9.72 0 0021.75 12z" />
+        </svg>
+    </div>
+
+    <!-- App Container -->
+    <div id="app-container">
+        
+        <!-- PAGE 1: Birthday Question -->
+        <section id="page-1" class="page active">
+            <div class="card card-question">
+                <div class="heart-pulse-icon">❤️</div>
+                <h1 class="romantic-title">Happy Birthday, My Love ❤️</h1>
+                <p class="subtitle">A special surprise is waiting for you...</p>
+                <p class="prompt-text">But first, I need to ask something important.</p>
+                <h2 class="question-text">Do you love me?</h2>
+                
+                <div class="btn-group">
+                    <button class="btn btn-yes" onclick="answerQuestion(true)">YES ❤️</button>
+                    <button class="btn btn-no" onclick="answerQuestion(false)">NO 😒</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: Cute Angry Cat -->
+        <section id="page-2" class="page">
+            <div class="card card-question">
+                <div class="img-container">
+                    <img src="images/angry_cat.png" alt="Cute Angry Cat" class="cat-img">
+                </div>
+                <h2 class="question-text">Are you really sure? 😾</h2>
+                <p class="prompt-text">Think carefully before answering.</p>
+                
+                <div class="btn-group">
+                    <button class="btn btn-yes" onclick="answerQuestion(true)">YES ❤️</button>
+                    <button class="btn btn-no" onclick="answerQuestion(false)">NO 😒</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: Furious Cat -->
+        <section id="page-3" class="page">
+            <div class="card card-question">
+                <div class="img-container">
+                    <img src="images/furious_cat.png" alt="Furious Cat" class="cat-img">
+                </div>
+                <h2 class="question-text">This is getting serious... 😤</h2>
+                <p class="prompt-text">I know you love me.</p>
+                
+                <div class="btn-group">
+                    <button class="btn btn-yes" onclick="answerQuestion(true)">YES ❤️</button>
+                    <button class="btn btn-no" onclick="answerQuestion(false)">NO 😒</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: No Escape -->
+        <section id="page-4" class="page">
+            <div class="card card-question">
+                <div class="img-container">
+                    <img src="images/determined_cat.png" alt="Determined Cat" class="cat-img">
+                </div>
+                <h2 class="question-text">Nice try.</h2>
+                <p class="prompt-text">You have only one option now. 😼</p>
+                
+                <div class="btn-group single-btn">
+                    <button class="btn btn-yes pulse" onclick="answerQuestion(true)">YES ❤️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL SURPRISE PAGE -->
+        <section id="page-surprise" class="page-surprise">
+            <div class="surprise-content">
+                <div class="sparkles-container"></div>
+                <h1 class="romantic-title-final fade-in-up">Happy Birthday My Princess ❤️</h1>
+                <p class="subtitle-final fade-in-up delay-1">This little website could never fully express how much you mean to me, but I hope it makes you smile.</p>
+
+                <!-- PHOTO SECTION -->
+                <div class="gallery-wrapper fade-in-up delay-2">
+                    <h2 class="section-title">Our Moments Together</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-card" onclick="openLightbox('images/media__1781714690377.jpg', 'Holding hands, together forever ❤️')">
+                            <img src="images/media__1781714690377.jpg" alt="Our moment 1">
+                            <div class="gallery-caption">Together ❤️</div>
+                        </div>
+                        <div class="gallery-card" onclick="openLightbox('images/media__1781714690394.jpg', 'Under the beautiful evening sky 🌅')">
+                            <img src="images/media__1781714690394.jpg" alt="Our moment 2">
+                            <div class="gallery-caption">Under the sky 🌅</div>
+                        </div>
+                        <div class="gallery-card" onclick="openLightbox('images/media__1781714698175.jpg', 'Your beautiful, bright smile makes my world spin 🎸')">
+                            <img src="images/media__1781714698175.jpg" alt="Our moment 3">
+                            <div class="gallery-caption">Your Smile ✨</div>
+                        </div>
+                        <div class="gallery-card" onclick="openLightbox('images/media__1781714703981.jpg', 'Snuggling together, just like us 🐾')">
+                            <img src="images/media__1781714703981.jpg" alt="Our moment 4">
+                            <div class="gallery-caption">Us 🐾</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOVE LETTER SECTION -->
+                <div class="letter-wrapper fade-in-up delay-3">
+                    <div class="envelope" onclick="openLetter(this)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-paper">
+                            <span class="tap-hint">Tap to open my letter 💌</span>
+                        </div>
+                        <div class="envelope-front"></div>
+                    </div>
+
+                    <div class="letter-card" id="letter-card">
+                        <div class="letter-inner">
+                            <div class="letter-header">To My Princess 👑</div>
+                            <div class="letter-body" id="typewriter-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ending Credit -->
+                <div class="ending-wrapper fade-in-up delay-4" id="ending-credit">
+                    <div class="heart-burst-ending">💖</div>
+                    <p class="ending-text">Forever yours, with all my love.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- LIGHTBOX FOR PHOTO GALLLERY -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-content-wrapper" onclick="event.stopPropagation()">
+            <img class="lightbox-content" id="lightbox-img" alt="Enlarged moment">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Background Music Audio fallback -->
+    <!-- We will also synthesize piano dynamically if this fails or is blocked -->
+    <audio id="bg-audio" loop>
+        <source src="music/romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
